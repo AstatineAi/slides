@@ -13,13 +13,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 语言有什么用？
-  
-  </div>
-</div
+# Part.1 语言有什么用？
 
 <!--v-->
 
@@ -69,13 +65,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 形式语言是完美的吗？
-  
-  </div>
-</div>
+# Part.2 形式语言是完美的吗？
 
 <!--v-->
 
@@ -188,13 +180,9 @@ De Millo, Lipton, Perlis 在 *Social Processes* 中提出的尖锐批评：
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 反思：作为一种信念
-  
-  </div>
-</div>
+# Part.3 反思：作为一种信念
 
 <!--v-->
 

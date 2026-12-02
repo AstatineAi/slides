@@ -13,13 +13,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 Interface
-  
-  </div>
-</div>
+# Part.1 Interface
 
 <!--v-->
 
@@ -68,13 +64,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Sensors
-  
-  </div>
-</div>
+# Part.2 Sensors
 
 <!--v-->
 
@@ -97,13 +89,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 Physical Environment
-  
-  </div>
-</div>
+# Part.3 Physical Environment
 
 <!--v-->
 

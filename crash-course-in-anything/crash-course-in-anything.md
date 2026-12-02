@@ -30,13 +30,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.0 一点前菜
-  
-  </div>
-</div>
+# Part.0 一点前菜
 
 <!--v-->
 
@@ -58,13 +54,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 思路
-  
-  </div>
-</div>
+# Part.1 思路
 
 <!--v-->
 
@@ -230,13 +222,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 过程
-  
-  </div>
-</div>
+# Part.2 过程
 
 <!--v-->
 
@@ -319,13 +307,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 回看
-  
-  </div>
-</div>
+# Part.3 回看
 
 <!--v-->
 

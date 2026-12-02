@@ -14,13 +14,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.0 Reminder
-  
-  </div>
-</div>
+# Part.0 Reminder
 
 <!--v-->
 
@@ -40,13 +36,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 Background
-  
-  </div>
-</div>
+# Part.1 Background
 
 <!--v-->
 
@@ -210,13 +202,9 @@ This is called **swap**.
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Implementation
-  
-  </div>
-</div>
+# Part.2 Implementation
 
 <!--v-->
 
@@ -266,13 +254,9 @@ We can separate the page number and build a two-level page table.
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 Project 3 Overview
-  
-  </div>
-</div>
+# Part.3 Project 3 Overview
 
 <!--v-->
 

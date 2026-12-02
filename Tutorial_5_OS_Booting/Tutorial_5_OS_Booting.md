@@ -14,13 +14,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 OS and Hardware
-  
-  </div>
-</div>
+# Part.1 OS and Hardware
 
 <!--v-->
 
@@ -158,13 +154,9 @@ Alreadly invented. Try out GRUB (GRand Unified Bootloader). <!-- .element: class
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 PintOS Booting Process
-  
-  </div>
-</div>
+# Part.2 PintOS Booting Process
 
 <!--v-->
 

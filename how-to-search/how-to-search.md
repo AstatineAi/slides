@@ -21,13 +21,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.0 我该搜吗？
-  
-  </div>
-</div>
+# Part.0 我该搜吗？
 
 <!--v-->
 
@@ -49,13 +45,9 @@ revealjs:
 
 <!--v-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # **去搜啊，为什么不呢？**
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -100,13 +92,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.1 AI 也可能犯错
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -163,13 +151,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.2 搜索是一种元思维
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -190,13 +174,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.3 用什么搜
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -313,13 +293,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.4 把什么丢到搜索框里
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -394,13 +370,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.5 怎么看搜索结果
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -599,13 +571,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.6 搜完了干什么
-
-  </div>
-</div>
 
 <!--v-->
 
@@ -630,13 +598,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
 # Part.7 更多？
-
-  </div>
-</div>
 
 <!--v-->
 

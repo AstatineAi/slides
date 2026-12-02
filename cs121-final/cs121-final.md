@@ -13,13 +13,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 Background & Motivation
-  
-  </div>
-</div
+# Part.1 Background & Motivation
 
 <!--v-->
 
@@ -68,13 +64,9 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Parallelized Parsing
-  
-  </div>
-</div>
+# Part.2 Parallelized Parsing
 
 <!--v-->
 
@@ -142,13 +134,9 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 Implementation Details
-  
-  </div>
-</div>
+# Part.3 Implementation Details
 
 <!--v-->
 
@@ -172,13 +160,9 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.4 Performance Evaluation
-  
-  </div>
-</div>
+# Part.4 Performance Evaluation
 
 <!--v-->
 

@@ -13,13 +13,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 What is Refinement Type?
-  
-  </div>
-</div
+# Part.1 What is Refinement Type?
 
 <!--v-->
 
@@ -202,13 +198,9 @@ $$
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Demo
-  
-  </div>
-</div>
+# Part.2 Demo
 
 <!--v-->
 

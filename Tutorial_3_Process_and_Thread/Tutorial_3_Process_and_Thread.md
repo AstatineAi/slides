@@ -14,13 +14,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 User's Perspective of Process and Thread
-  
-  </div>
-</div>
+# Part.1 User's Perspective of Process and Thread
 
 <!--v-->
 
@@ -125,13 +121,9 @@ Although the two programs are running on the same computer, the memory space is 
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 OS's Perspective of Process and Thread
-  
-  </div>
-</div>
+# Part.2 OS's Perspective of Process and Thread
 
 <!--v-->
 
@@ -218,13 +210,9 @@ TCB is smaller and less states are needed in a context switch. Thread has a smal
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 How Do We Make Use of Them?
-  
-  </div>
-</div>
+# Part.3 How Do We Make Use of Them?
 
 <!--v-->
 

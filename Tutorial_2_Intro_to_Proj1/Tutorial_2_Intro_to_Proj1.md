@@ -14,13 +14,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.0 Reminder
-  
-  </div>
-</div>
+# Part.0 Reminder
 
 <!--v-->
 
@@ -40,13 +36,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 Overview of PintOS
-  
-  </div>
-</div>
+# Part.1 Overview of PintOS
 
 <!--v-->
 
@@ -204,13 +196,9 @@ task (void)
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Project 1 Tasks
-  
-  </div>
-</div>
+# Part.2 Project 1 Tasks
 
 <!--v-->
 

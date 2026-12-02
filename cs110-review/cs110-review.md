@@ -13,13 +13,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.0 Computer Architecture Overview
-  
-  </div>
-</div
+# Part.0 Computer Architecture Overview
 
 <!--v-->
 
@@ -69,13 +65,9 @@ A Minimal Computer
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 CALL
-  
-  </div>
-</div>
+# Part.1 CALL
 
 <!--v-->
 
@@ -335,13 +327,9 @@ Therefore, when loading, we can load the library into memory and link it to the 
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Memory
-  
-  </div>
-</div>
+# Part.2 Memory
 
 <!--v-->
 

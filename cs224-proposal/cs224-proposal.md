@@ -13,13 +13,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.1 The Problem
-  
-  </div>
-</div
+# Part.1 The Problem
 
 <!--v-->
 
@@ -55,13 +51,9 @@ revealjs:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.2 Fuzzing
-  
-  </div>
-</div>
+# Part.2 Fuzzing
 
 <!--v-->
 
@@ -98,13 +90,9 @@ Standard Tools:
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.3 Fuzzing in DL Libraries
-  
-  </div>
-</div>
+# Part.3 Fuzzing in DL Libraries
 
 <!--v-->
 
@@ -139,13 +127,9 @@ Phase 2: API-Level Fuzzing (The "Frontend"):
 
 <!--s-->
 
-<div class="middle center">
-  <div style="width: 100%">
+<!-- .slide: class="center" -->
 
-  # Part.4 AI-Assisted Solutions
-  
-  </div>
-</div>
+# Part.4 AI-Assisted Solutions
 
 <!--v-->
 
