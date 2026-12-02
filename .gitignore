@@ -1,3 +1,5 @@
 static/
 build.sh
 node_modules/
+script/
+
