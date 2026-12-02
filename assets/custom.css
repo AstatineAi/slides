@@ -93,7 +93,8 @@ code {
   margin: 0 10 0 10;
   font-size: 55px;
 }
-.reveal .middle h1 {
+.reveal .middle h1,
+.reveal section.center > h1 {
   text-align: center;
 }
 .reveal h2 {
@@ -189,6 +190,12 @@ section > table th {
 
 html.print-pdf .reveal pre code {
   font-family: var(--r-code-font) !important;
+}
+
+/* Measure at the final PDF width and retain the chapter pages' 20px inset. */
+html.reveal-print .reveal section.center:has(> h1:only-child) {
+  width: var(--slide-width);
+  translate: 0 -20px;
 }
 
 /**
