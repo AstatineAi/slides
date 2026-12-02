@@ -1,50 +1,49 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>cs110-review</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/github.css" />
-
-    <link rel="stylesheet" href="./_assets/assets/custom.css" />
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides">
-        <section data-markdown data-separator="<!--s-->" data-separator-vertical="<!--v-->">
-          <textarea data-template>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>cs110-review</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reset.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reveal.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="../assets/github.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown data-separator="&lt;!--s--&gt;" data-separator-vertical="&lt;!--v--&gt;">
+        
+        <textarea data-template>
             
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;">
-  <div style="text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <h1 style="font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;">Vending Machine Project Report</h1>
-    <p style="font-size: 24px; color: #666;">Phase 1: Requirements</p>
-    <p style="font-size: 16px; color: #999; margin-top: 20px;">Hengyu Ai | 2025-04-09 </p>
-  </div>
-</div>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;&#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;&#34;&gt;Vending Machine Project Report&lt;/h1&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666;&#34;&gt;Phase 1: Requirements&lt;/p&gt;
+    &lt;p style=&#34;font-size: 16px; color: #999; margin-top: 20px;&#34;&gt;Hengyu Ai | 2025-04-09 &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.1 Interface
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Machine Interface
 
-<div style=" margin-top: 10px; margin-right: 50px;" markdown="1">
+&lt;div style=&#34; margin-top: 10px; margin-right: 50px;&#34; markdown=&#34;1&#34;&gt;
 
-<img src="images/machine.jpg" width="35%" style="float: right;">
+&lt;img src=&#34;images/machine.jpg&#34; width=&#34;35%&#34; style=&#34;float: right;&#34;&gt;
 
 - Panel with serveal hardware
   - Coin insert
@@ -57,15 +56,15 @@
 - Maintenance interface
   - Available if the machine is open
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Screen UI
 
-<div style="margin-top: 10px; margin-right: 50px;" markdown="1">
+&lt;div style=&#34;margin-top: 10px; margin-right: 50px;&#34; markdown=&#34;1&#34;&gt;
 
-<img src="images/ui.png" width="40%" style="margin-top: -10px; float: right;">
+&lt;img src=&#34;images/ui.png&#34; width=&#34;40%&#34; style=&#34;margin-top: -10px; float: right;&#34;&gt;
 
 - The main screen (touch screen)
   - Add/Remove products to cart
@@ -81,19 +80,19 @@
     - Price
     - Image
 
-</div>
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.2 Sensors
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Fake Coin/Cash Sensor
 
@@ -102,7 +101,7 @@
   - If detected, report to the main board
   - Return fake coin/cash
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Product Sensor
 
@@ -112,17 +111,17 @@
   - Report to the main board
   - Display notification on the screen
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.3 Physical Environment
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Coin/Cash Container
 
@@ -131,7 +130,7 @@
 - Automatically spits out the corresponding amount of coins/cashes according to the amount of change.
 - Only accessible by maintenance personnel
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Product Storage
 
@@ -141,93 +140,37 @@
   - Each grid has a sensor
   - Product type and information can by modified by maintenance personnel
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;   ">
-  <div style="text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <div style="display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;">
-      <h1 style="font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)"> We’re Excited to Partner with You</h1>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;   &#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;div style=&#34;display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;&#34;&gt;
+      &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)&#34;&gt; We’re Excited to Partner with You&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666; margin: 0;&#34;&gt;🚀 Project Launched 🚀&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+        </textarea>
+      </section>
     </div>
-    <p style="font-size: 24px; color: #666; margin: 0;">🚀 Project Launched 🚀</p>
   </div>
-</div>
-
-
-
-          </textarea>
-        </section>
-      </div>
-    </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./mermaid/dist/mermaid.min.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        highlight: {
-          highlightOnLoad: false
-        },
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"transition":"slide","transitionSpeed":"fast","center":false,"slideNumber":"c/t","width":1000,"_":["./cs132-vending-machine-consult1/cs132-vending-machine-consult1.md"],"static":"static/cs132-vending-machine-consult1"}, queryOptions);
-    </script>
-
-
-    <script>
-      Reveal.initialize(options);
-      Reveal.addEventListener('ready', function (event) {
-        const blocks = Reveal.getRevealElement().querySelectorAll('pre code:not(.mermaid)');
-        const hlp = Reveal.getPlugin('highlight');
-        blocks.forEach(hlp.highlightBlock);
-      });
-    </script>
-
-    <script>
-      const mermaidOptions = extend({ startOnLoad: false }, {});
-      mermaid.startOnLoad = false;
-      mermaid.initialize(mermaidOptions);
-      const cb = function (event) {
-        mermaid.init(mermaidOptions, '.stack.present > .present pre code.mermaid');
-        mermaid.init(mermaidOptions, '.slides > .present:not(.stack) pre code.mermaid');
-      }
-      Reveal.addEventListener('ready', cb);
-      Reveal.addEventListener('slidetransitionend', cb);
-    </script>
-  </body>
+  <script src="../assets/reveal-js/dist/reveal.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/markdown/markdown.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/highlight/highlight.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/zoom/zoom.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/notes/notes.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/math/math.js"></script>
+  
+  <script>
+    Reveal.initialize({
+      ...{"center": false, "history": true, "slideNumber": "c/t", "transition": "slide", "transitionSpeed": "fast", "width": 1000},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
 </html>

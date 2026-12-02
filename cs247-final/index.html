@@ -1,44 +1,43 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>cs247-final</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/github.css" />
-
-    <link rel="stylesheet" href="./_assets/assets/custom.css" />
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides">
-        <section data-markdown data-separator="<!--s-->" data-separator-vertical="<!--v-->">
-          <textarea data-template>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>cs247-final</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reset.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reveal.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="../assets/github.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown data-separator="&lt;!--s--&gt;" data-separator-vertical="&lt;!--v--&gt;">
+        
+        <textarea data-template>
             
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;">
-  <div style="text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <h1 style="font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;">Refinement Type for Oat</h1>
-    <p style="font-size: 24px; color: #666;">A simple refinement type language</p>
-    <p style="font-size: 16px; color: #999; margin-top: 20px;">Hengyu Ai | 2025-06-04 </p>
-  </div>
-</div>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;&#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;&#34;&gt;Refinement Type for Oat&lt;/h1&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666;&#34;&gt;A simple refinement type language&lt;/p&gt;
+    &lt;p style=&#34;font-size: 16px; color: #999; margin-top: 20px;&#34;&gt;Hengyu Ai | 2025-06-04 &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.1 What is Refinement Type?
   
-  </div>
-</div
+  &lt;/div&gt;
+&lt;/div
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Bugs that type system can catch
 
@@ -46,7 +45,7 @@
 - Missing or extra arguments
 - Exhaustiveness checking
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 However, there are still many bugs that type system cannot catch, such as:
 
@@ -54,27 +53,27 @@ However, there are still many bugs that type system cannot catch, such as:
 - Out of bound access
 - Mismatch demension (these bugs are became more common with the rise of machine learning)
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
-  <b>A basic type system is not enough.</b>
+  &lt;b&gt;A basic type system is not enough.&lt;/b&gt;
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Verification
 
-<img src="images/verification.png" alt="Verification" style="width: 100%; height: auto;">
+&lt;img src=&#34;images/verification.png&#34; alt=&#34;Verification&#34; style=&#34;width: 100%; height: auto;&#34;&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Refinement Type
 
-A "smart" dependent type.
+A &#34;smart&#34; dependent type.
 
-- In dependent type, types can be "concrete" values.
+- In dependent type, types can be &#34;concrete&#34; values.
 - In refinement type, types are enriched with predicates.
 
 $$
@@ -85,7 +84,7 @@ where $B$ is a type and $p$ is a predicate.
 
 Key points: quantifier free arithmetic logic, totally decidable.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Parts similar to Dafny
 
@@ -93,72 +92,72 @@ Key points: quantifier free arithmetic logic, totally decidable.
 - Path sensitivity, e.g. when checking `if` statement, the type of the variable can be refined to the branch taken.
 - Able to do some automatic reasoning
 
-<br/>
+&lt;br/&gt;
 
 ## Parts different from Dafny
 
 - No quantifier
 - Not Floyd-Hoare logics
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Dafny vs Refinement Type
 
 The main algorithmic problem with classical Floyd-Hoare logic is that to do useful things, you need to use **universally quantified** logical formulas inside invariants, pre- and post-conditions: `forall x. P(x)`
 
-The solver doesn't know which particular term `x` to instantiate, so you may found adding `assert` in Dafny helpful while `assert` has no semantic meaning in your program.
+The solver doesn&#39;t know which particular term `x` to instantiate, so you may found adding `assert` in Dafny helpful while `assert` has no semantic meaning in your program.
 
 Types decompose quantified assertions into quantifier-free refinements.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Accessing a list in Dafny
 
 ```dafny
-datatype List<a> = Nil | Cons(head: a, tail: List<a>)
+datatype List&lt;a&gt; = Nil | Cons(head: a, tail: List&lt;a&gt;)
 
-function elements<a>(xs: List<a>): set<a>
+function elements&lt;a&gt;(xs: List&lt;a&gt;): set&lt;a&gt;
 {
   if xs == Nil then {}
   else {xs.head} + elements(xs.tail)
 }
 
-function method ith<a>(xs: List<a>, i: int, def: a): (res: a)
+function method ith&lt;a&gt;(xs: List&lt;a&gt;, i: int, def: a): (res: a)
 ensures res in elements(xs) + {def} {
   match xs {
-    case Cons(h, t) => if i == 0 then h else ith(t, i - 1, def)
-    case Nil => def
+    case Cons(h, t) =&gt; if i == 0 then h else ith(t, i - 1, def)
+    case Nil =&gt; def
   }
 }
 ```
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Accessing a list in Refinement Type
 
 ```haskell
 data List a = Nil | Cons {head :: a, tail :: List a}
 
-ith :: List a -> Int -> a -> a
+ith :: List a -&gt; Int -&gt; a -&gt; a
 ith xs i def = case xs of
-  Nil -> def
-  Cons h t -> if i == 0 then h else ith t (i - 1) def
+  Nil -&gt; def
+  Cons h t -&gt; if i == 0 then h else ith t (i - 1) def
 ```
 
 The constraints are parametrized by the type of the list, so the refinement type can be inferred from the context.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## List size
 
 Dafny:
 
 ```dafny
-function size<a>(xs: List<a>): nat
+function size&lt;a&gt;(xs: List&lt;a&gt;): nat
 {
   match xs {
-    case Nil => 0
-    case Cons(h, t) => 1 + size(t)
+    case Nil =&gt; 0
+    case Cons(h, t) =&gt; 1 + size(t)
   }
 }
 ```
@@ -167,13 +166,13 @@ Liquid Haskell:
 
 ```haskell
 {-@ measure n @-}
-size :: List a -> Int
+size :: List a -&gt; Int
 size xs = case xs of
-  Nil -> 0
-  Cons _ t -> 1 + size t
+  Nil -&gt; 0
+  Cons _ t -&gt; 1 + size t
 ```
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## List size
 
@@ -181,11 +180,11 @@ With a more type-centric view, we can think of the recursive function size as a 
 
 ```haskell
 data List a where
-  Cons :: h:a -> t:List a -> {v:List a | size v == 1 + size t}
+  Cons :: h:a -&gt; t:List a -&gt; {v:List a | size v == 1 + size t}
   Nil  :: {v:List a | size v == 0} 
 ```
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Verifying size
 
@@ -205,9 +204,9 @@ test x =
 
 To get Dafny to verifier to sign off on the `assert (size(pos) == 2)` we have to add a mysterious extra assertion that checks the size of the intermediate value `Cons (1, Nil)`. (Without it, verification fails.)
 
-The SMT solver doesn't know where to instantiate the size axom. Dafny's instantiation heuristics come up short. The user must manually add the assertion.
+The SMT solver doesn&#39;t know where to instantiate the size axom. Dafny&#39;s instantiation heuristics come up short. The user must manually add the assertion.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Refinement Inference
 
@@ -217,107 +216,51 @@ $$
 \phi_1 \land \phi_2 \land \dots \land \phi_n \to p
 $$
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.2 Demo
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Demo in editor
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;   ">
-  <div style="text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <div style="display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;">
-      <h1 style="font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)">Thanks for Listening</h1>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;   &#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;div style=&#34;display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;&#34;&gt;
+      &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)&#34;&gt;Thanks for Listening&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666; margin: 0;&#34;&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+        </textarea>
+      </section>
     </div>
-    <p style="font-size: 24px; color: #666; margin: 0;"></p>
   </div>
-</div>
-
-
-
-          </textarea>
-        </section>
-      </div>
-    </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./mermaid/dist/mermaid.min.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        highlight: {
-          highlightOnLoad: false
-        },
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"transition":"slide","transitionSpeed":"fast","center":false,"slideNumber":"c/t","width":1000,"_":["./cs247-final/cs247-final.md"],"static":"static/cs247-final"}, queryOptions);
-    </script>
-
-
-    <script>
-      Reveal.initialize(options);
-      Reveal.addEventListener('ready', function (event) {
-        const blocks = Reveal.getRevealElement().querySelectorAll('pre code:not(.mermaid)');
-        const hlp = Reveal.getPlugin('highlight');
-        blocks.forEach(hlp.highlightBlock);
-      });
-    </script>
-
-    <script>
-      const mermaidOptions = extend({ startOnLoad: false }, {});
-      mermaid.startOnLoad = false;
-      mermaid.initialize(mermaidOptions);
-      const cb = function (event) {
-        mermaid.init(mermaidOptions, '.stack.present > .present pre code.mermaid');
-        mermaid.init(mermaidOptions, '.slides > .present:not(.stack) pre code.mermaid');
-      }
-      Reveal.addEventListener('ready', cb);
-      Reveal.addEventListener('slidetransitionend', cb);
-    </script>
-  </body>
+  <script src="../assets/reveal-js/dist/reveal.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/markdown/markdown.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/highlight/highlight.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/zoom/zoom.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/notes/notes.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/math/math.js"></script>
+  
+  <script>
+    Reveal.initialize({
+      ...{"center": false, "history": true, "slideNumber": "c/t", "transition": "slide", "transitionSpeed": "fast", "width": 1000},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
 </html>

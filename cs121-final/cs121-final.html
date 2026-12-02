@@ -1,44 +1,43 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>cs121-final</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/github.css" />
-
-    <link rel="stylesheet" href="./_assets/assets/custom.css" />
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides">
-        <section data-markdown data-separator="<!--s-->" data-separator-vertical="<!--v-->">
-          <textarea data-template>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>cs121-final</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reset.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reveal.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="../assets/github.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown data-separator="&lt;!--s--&gt;" data-separator-vertical="&lt;!--v--&gt;">
+        
+        <textarea data-template>
             
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;">
-  <div style="text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <h1 style="font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;">Parallel JSON Parser</h1>
-    <p style="font-size: 24px; color: #666;">CS121 Programming Project</p>
-    <p style="font-size: 16px; color: #999; margin-top: 20px;">Hengyu Ai, Sizhe Zhao | 2025-12-30 </p>
-  </div>
-</div>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;&#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;&#34;&gt;Parallel JSON Parser&lt;/h1&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666;&#34;&gt;CS121 Programming Project&lt;/p&gt;
+    &lt;p style=&#34;font-size: 16px; color: #999; margin-top: 20px;&#34;&gt;Hengyu Ai, Sizhe Zhao | 2025-12-30 &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
-  # Part.1 Background & Motivation
+  # Part.1 Background &amp; Motivation
   
-  </div>
-</div
+  &lt;/div&gt;
+&lt;/div
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## JSON is Everywhere
 
@@ -47,15 +46,15 @@
 
 ```json
 {
-    "course": "CS121",
-    "students": [
-        {"name": "Hengyu Ai"},
-        {"name": "Sizhe Zhao"}
+    &#34;course&#34;: &#34;CS121&#34;,
+    &#34;students&#34;: [
+        {&#34;name&#34;: &#34;Hengyu Ai&#34;},
+        {&#34;name&#34;: &#34;Sizhe Zhao&#34;}
     ]
 }
 ```
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 **Downside?**
 
@@ -63,37 +62,37 @@
 - Slower than fast disks or fast networks
 - More and more latge JSON files (chrome trace files, coco dataset, etc.)
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Bottleneck
 
 Traditional parsers are inherently **serial**.
 
-<br/>
+&lt;br/&gt;
 
 - LL(Recursive descent): a lot of backtracking.
 - LR: state machine, unpredictable branching.x
 
-<br/>
+&lt;br/&gt;
 
 - Throughput is limited by single-core clock speed.
 - Parsing GBs of JSON sequentially is unacceptable.
 
 Goal: Utilize multi-core architectures to accelerate JSON parsing.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.2 Parallelized Parsing
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## The Challenge of Parallelism
 
@@ -101,23 +100,23 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
   - data = unparsed prefix + parsed middle + unparsed suffix
   - if parsing is asscociative, we can split input and parse in parallel.
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 - Reality: JSON has context dependence.
   - State Toggle: Characters like `{`, `}`, or `,` have different meanings depending on whether they are inside a string.
-  - Example: `{"key": "value, with comma"}`
+  - Example: `{&#34;key&#34;: &#34;value, with comma&#34;}`
   - We need a complex state machine to merge unparsed segments correctly.
   - We need to parse more than once (e.g., once with string context, once without).
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
-- The "Split" Problem: if we can split JSON into proper independent chunks, we can parse parallelly and merge results easily.
+- The &#34;Split&#34; Problem: if we can split JSON into proper independent chunks, we can parse parallelly and merge results easily.
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## The Solution Overview
 
@@ -130,7 +129,7 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
   - Use indices to safely split the workload.
   - Parse values in parallel without context ambiguity.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Phase 1: Structural Indexing
 
@@ -139,13 +138,13 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
 - **Bit-Level Parallelism**:
   - Instead of branching on every char, process blocks (e.g., 64-bit words).
   - **Algorithm**:
-    - Identify all `"` (quotes) and `\` (escapes).
+    - Identify all `&#34;` (quotes) and `\` (escapes).
     - Compute a Mask via XOR / Prefix Sum operations.
-    - Mask indicates: "Am I inside a string?"
+    - Mask indicates: &#34;Am I inside a string?&#34;
   - **Result**: A flat vector of structural indices.
     - Transforms context-dependent stream into context-free locations.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Phase 2: DOM Construction
 
@@ -157,27 +156,27 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
     - Offsets can be parallelly computed.
     - Write results parallelly into preallocated memory.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.3 Implementation Details
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
-## "Tape" architecture
+## &#34;Tape&#34; architecture
 
-- Inspired by simdjson's "tape" design.
+- Inspired by simdjson&#39;s &#34;tape&#34; design.
 - **Objective**: Replace slow pointer-chasing with flat arrays.
 - **Design**:
   - Use a flat array (tape) to store parsed values sequentially.
   - Each entry encodes type and value (e.g., integer, string, object start).
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Memory Management
 
@@ -187,17 +186,17 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
   - Estimate memory needs based on structural indices.
   - Preallocate an arena `std::pmr::monotonic_buffer_resource` for fast allocation.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.4 Performance Evaluation
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Benchmarks
 
@@ -210,13 +209,13 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
 - Datasets:
   - 600KB, 10MB, 100MB, 1GB JSON files
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Results
 
-<img src="images/benchmark.png" alt="Benchmark Results" style="width: 110%;">
+&lt;img src=&#34;images/benchmark.png&#34; alt=&#34;Benchmark Results&#34; style=&#34;width: 110%;&#34;&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
 ## Summary
 
@@ -228,82 +227,28 @@ Goal: Utilize multi-core architectures to accelerate JSON parsing.
 - Why simdjson is faster?
   - More optimized SIMD code
   - Hard-coded parsing tables and magic numbers
-- It's hard to reuse these optimizations in a general parser, but the monoidal way mentioned earlier is still applicable.
-
-          </textarea>
-        </section>
-      </div>
+- It&#39;s hard to reuse these optimizations in a general parser, but the monoidal way mentioned earlier is still applicable.
+        </textarea>
+      </section>
     </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./mermaid/dist/mermaid.min.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        highlight: {
-          highlightOnLoad: false
-        },
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"transition":"slide","transitionSpeed":"fast","center":false,"slideNumber":"c/t","width":1000,"_":["./cs121-final/cs121-final.md"],"static":"static/cs121-final"}, queryOptions);
-    </script>
-
-
-    <script>
-      Reveal.initialize(options);
-      Reveal.addEventListener('ready', function (event) {
-        const blocks = Reveal.getRevealElement().querySelectorAll('pre code:not(.mermaid)');
-        const hlp = Reveal.getPlugin('highlight');
-        blocks.forEach(hlp.highlightBlock);
-      });
-    </script>
-
-    <script>
-      const mermaidOptions = extend({ startOnLoad: false }, {});
-      mermaid.startOnLoad = false;
-      mermaid.initialize(mermaidOptions);
-      const cb = function (event) {
-        mermaid.init(mermaidOptions, '.stack.present > .present pre code.mermaid');
-        mermaid.init(mermaidOptions, '.slides > .present:not(.stack) pre code.mermaid');
-      }
-      Reveal.addEventListener('ready', cb);
-      Reveal.addEventListener('slidetransitionend', cb);
-    </script>
-  </body>
+  </div>
+  <script src="../assets/reveal-js/dist/reveal.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/markdown/markdown.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/highlight/highlight.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/zoom/zoom.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/notes/notes.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/math/math.js"></script>
+  
+  <script>
+    Reveal.initialize({
+      ...{"center": false, "history": true, "slideNumber": "c/t", "transition": "slide", "transitionSpeed": "fast", "width": 1000},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
 </html>

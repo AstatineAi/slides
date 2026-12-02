@@ -1,44 +1,43 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>cs224-proposal</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/github.css" />
-
-    <link rel="stylesheet" href="./_assets/assets/custom.css" />
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides">
-        <section data-markdown data-separator="<!--s-->" data-separator-vertical="<!--v-->">
-          <textarea data-template>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>cs224-proposal</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reset.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reveal.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="../assets/github.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown data-separator="&lt;!--s--&gt;" data-separator-vertical="&lt;!--v--&gt;">
+        
+        <textarea data-template>
             
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;">
-  <div style="text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <h1 style="font-size: 42px; font-weight: bold; margin-bottom: 20px; color: #333;">AI for Testing Deep Learning Libraries</h1>
-    <p style="font-size: 24px; color: #666;">From Traditional Fuzzing to LLM-Driven Agents</p>
-    <p style="font-size: 16px; color: #999; margin-top: 20px;">Hengyu Ai, Xiang Li | 2025-12-12 </p>
-  </div>
-</div>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;&#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;h1 style=&#34;font-size: 42px; font-weight: bold; margin-bottom: 20px; color: #333;&#34;&gt;AI for Testing Deep Learning Libraries&lt;/h1&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666;&#34;&gt;From Traditional Fuzzing to LLM-Driven Agents&lt;/p&gt;
+    &lt;p style=&#34;font-size: 16px; color: #999; margin-top: 20px;&#34;&gt;Hengyu Ai, Xiang Li | 2025-12-12 &lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.1 The Problem
   
-  </div>
-</div
+  &lt;/div&gt;
+&lt;/div
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## DL Libraries as Infrastructure
 
@@ -48,7 +47,7 @@
 - Software faults here can lead to catastrophic real-world outcomes.
 - Architectural Complexity
 
-</br>
+&lt;/br&gt;
 
 - High-level Frontend (Python): Provides usability, flexibility, and dynamic typing.
 - High-performance Backend (C++/CUDA): Handles heavy tensor computations and automatic differentiation.
@@ -56,7 +55,7 @@
 
 **The Gap**: Bugs hide in the interaction between Python logic and low-level C++ memory management.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## How to Analyze DL Libraries?
 
@@ -68,25 +67,25 @@
 - **Symbolic Execution**: Analyzes program paths using symbolic inputs.
   - Computationally expensive and limited scalability.
 - **Static Analysis**: Examines code without execution.
-  - Python's dynamic nature limits effectiveness.
+  - Python&#39;s dynamic nature limits effectiveness.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.2 Fuzzing
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Why Dynamic Analysis?
 
 Limitations of Static Analysis in DL:
 
-- Dynamic Typing: Python's dynamic nature obscures the strict type/shape requirements of underlying C++ kernels.
+- Dynamic Typing: Python&#39;s dynamic nature obscures the strict type/shape requirements of underlying C++ kernels.
 - Cross-Language Barriers: Analyzing data flow from Python to C++ is difficult without execution.
 
 The Case for Fuzzing (Dynamic Analysis):
@@ -95,7 +94,7 @@ The Case for Fuzzing (Dynamic Analysis):
 - Memory Safety: Particularly effective at finding buffer overflows and use-after-free bugs in the C++ backend.
 - State-of-the-Art: API-level fuzzing is currently a prominent bug-finding approach.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Coverage-Guided Fuzzing
 
@@ -105,66 +104,66 @@ Core Mechanism :
 - Instruments the target program to trace basic blocks or edges.
 
 The CGF Loop :
-  1. Corpus Maintenance: Queue of "interesting" seeds triggering new coverage.
+  1. Corpus Maintenance: Queue of &#34;interesting&#34; seeds triggering new coverage.
   2. Mutation: Bit flips, byte shuffling, splicing on seeds.
-  3. Execution & Feedback: If a new path is hit $\to$ Add input to Corpus.
+  3. Execution &amp; Feedback: If a new path is hit $\to$ Add input to Corpus.
 
 Standard Tools:
   - AFL: Process-based, genetic algorithms.
   - LibFuzzer: In-process fuzzing, ideal for library APIs.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.3 Fuzzing in DL Libraries
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## From Models to APIs
 
-Phase 1: Model-Level Fuzzing (The "Black Box"):
+Phase 1: Model-Level Fuzzing (The &#34;Black Box&#34;):
 
 - Method: Generate/Mutate entire computation graphs (ONNX/Protobuf) .
 - Tools: CRADLE (Backend differential testing) , LEMON (Model mutation).
-- Limitation: The "Masking Effect"—bugs in specific operators are hidden by graph complexity.
+- Limitation: The &#34;Masking Effect&#34;—bugs in specific operators are hidden by graph complexity.
 
-</br>
+&lt;/br&gt;
 
-Phase 2: API-Level Fuzzing (The "Frontend"):
+Phase 2: API-Level Fuzzing (The &#34;Frontend&#34;):
 
 - Method: Target individual library functions directly to maximize utility coverage.
 - Tools: FreeFuzz (Mines open-source usage patterns) , DeepREL (Infers API relations).
 - Limitation: Heavy overhead from Python interpreter; often fails to penetrate deep C++ logic.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Barriers to Effectiveness
 
 1. Input Space Complexity:
   - Inputs are Structured Tensors, not byte streams.
   - Must satisfy: Data types, Shapes, Semantic constraints.
-  - Low Validity Ratio: Random mutations trigger trivial "invalid input" errors rather than core logic .
+  - Low Validity Ratio: Random mutations trigger trivial &#34;invalid input&#34; errors rather than core logic .
 2. Oracle Problem:
-   - How to define "correct"? Floating-point stochasticity vs. formal specs.
+   - How to define &#34;correct&#34;? Floating-point stochasticity vs. formal specs.
 3. Harness Generation:
   - Directly testing C++ backend requires writing complex C++ harnesses to instantiate tensors/contexts.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.4 AI-Assisted Solutions
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## TitanFuzz: Generative Fuzzing with LLMs
 
@@ -172,31 +171,31 @@ Concept: LLMs are Zero-Shot Fuzzers.
 
 
 - Generation: Uses pre-trained LLMs (Codex) to synthesize valid seed programs autoregressively.
-- Mutation via "Semantic Infilling" :
+- Mutation via &#34;Semantic Infilling&#34; :
   - Instead of bit-flipping, it masks segments of valid code (e.g., arguments).
   - Uses Infilling LLMs (InCoder) to fill the mask.
 
 Result: Explores the neighborhood of valid inputs while maintaining semantic coherence.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## FlashFuzz: Fuzzing C++ Backends
 
 - Concept: Automating the Backend Interface.
 
 - Harness Synthesis: Uses LLMs to automatically generate C++ harnesses that bridge raw bytes to structured API inputs.
-  - "Fixing" Invalid Inputs: Generates code to sanitize fuzzer outputs.
+  - &#34;Fixing&#34; Invalid Inputs: Generates code to sanitize fuzzer outputs.
   - Value Mapping: Maps out-of-range values to valid enums.
   - Value Prefilling: Satisfies constant requirements.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## ModelMeta, NablaFuzz: Advanced Oracles
 
 - ModelMeta: Uses metamorphic relations across different model implementations to detect inconsistencies.
 - NablaFuzz: Leverages numerical properties (e.g., gradients) to define correctness criteria.
 
-<!--s-->
+&lt;!--s--&gt;
 
 ## Summary
 
@@ -209,83 +208,27 @@ Result: Explores the neighborhood of valid inputs while maintaining semantic coh
   - Bug reproduction
   - Coverage analysis
   - Effectiveness comparison
-
-
-
-          </textarea>
-        </section>
-      </div>
+        </textarea>
+      </section>
     </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./mermaid/dist/mermaid.min.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        highlight: {
-          highlightOnLoad: false
-        },
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"transition":"slide","transitionSpeed":"fast","center":false,"slideNumber":"c/t","width":1000,"_":["./cs224-proposal/cs224-proposal.md"],"static":"static/cs224-proposal"}, queryOptions);
-    </script>
-
-
-    <script>
-      Reveal.initialize(options);
-      Reveal.addEventListener('ready', function (event) {
-        const blocks = Reveal.getRevealElement().querySelectorAll('pre code:not(.mermaid)');
-        const hlp = Reveal.getPlugin('highlight');
-        blocks.forEach(hlp.highlightBlock);
-      });
-    </script>
-
-    <script>
-      const mermaidOptions = extend({ startOnLoad: false }, {});
-      mermaid.startOnLoad = false;
-      mermaid.initialize(mermaidOptions);
-      const cb = function (event) {
-        mermaid.init(mermaidOptions, '.stack.present > .present pre code.mermaid');
-        mermaid.init(mermaidOptions, '.slides > .present:not(.stack) pre code.mermaid');
-      }
-      Reveal.addEventListener('ready', cb);
-      Reveal.addEventListener('slidetransitionend', cb);
-    </script>
-  </body>
+  </div>
+  <script src="../assets/reveal-js/dist/reveal.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/markdown/markdown.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/highlight/highlight.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/zoom/zoom.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/notes/notes.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/math/math.js"></script>
+  
+  <script>
+    Reveal.initialize({
+      ...{"center": false, "history": true, "slideNumber": "c/t", "transition": "slide", "transitionSpeed": "fast", "width": 1000},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
 </html>

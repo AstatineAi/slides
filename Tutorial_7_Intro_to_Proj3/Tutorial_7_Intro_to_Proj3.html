@@ -1,44 +1,43 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>Tutorial_7_Intro_to_Proj3</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/github.css" />
-
-    <link rel="stylesheet" href="./_assets/assets/custom.css" />
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides">
-        <section data-markdown data-separator="<!--s-->" data-separator-vertical="<!--v-->">
-          <textarea data-template>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tutorial_7_Intro_to_Proj3</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reset.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reveal.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="../assets/github.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown data-separator="&lt;!--s--&gt;" data-separator-vertical="&lt;!--v--&gt;">
+        
+        <textarea data-template>
             
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;">
-  <div style="text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <h1 style="font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;">CS130 Operating Systems Tutorial</h1>
-    <p style="font-size: 24px; color: #666;">Intro to Project 3</p>
-    <p style="font-size: 16px; color: #999; margin-top: 20px;">Hengyu Ai | 2024-11-20</p>
-  </div>
-</div>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;&#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;&#34;&gt;CS130 Operating Systems Tutorial&lt;/h1&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666;&#34;&gt;Intro to Project 3&lt;/p&gt;
+    &lt;p style=&#34;font-size: 16px; color: #999; margin-top: 20px;&#34;&gt;Hengyu Ai | 2024-11-20&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.0 Reminder
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Project
 
@@ -47,41 +46,41 @@
 - You need a working Project 2 to start Project 3
 - Checkout design document and you may be inspired
 
-</br>
+&lt;/br&gt;
 
 - Remember to leave some time for merging to `main` branch
   - Manually resolve conflicts
   - Hard reset and then merge
 - Weekly commit
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.1 Background
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Intention of Process
 
 - **Process**: a program in execution
-  - virtualization: each process has a large virtual address space <!-- .element: class="fragment" -->
-  - isolation: each process is isolated from each other <!-- .element: class="fragment" -->
-  - concurrency: multiple processes run concurrently on the same machine <!-- .element: class="fragment" -->
+  - virtualization: each process has a large virtual address space &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+  - isolation: each process is isolated from each other &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+  - concurrency: multiple processes run concurrently on the same machine &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 To achieve these goals, we need to **save and restore** the state of each process.
 
 And luckily, all the states we need is memory.
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 **Naive Approach**: save the entire memory of the process
 
@@ -92,25 +91,25 @@ And luckily, all the states we need is memory.
 
 **Disadvantages**: external storage is slow, a process may not need that much memory
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
-## Intention of Process (Cont'd)
+## Intention of Process (Cont&#39;d)
 
 For better performance, store states of almost all processes in memory.
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 **How to isolate processes?**
 
 Hardware support: **Memory Management Unit (MMU)**
 
-<img src="images/mmu.png" width="75%" style="display: block; margin: 0 auto;">
+&lt;img src=&#34;images/mmu.png&#34; width=&#34;75%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt;
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 MMU has a table for each process, which maps virtual address to physical address.
 
@@ -118,15 +117,15 @@ MMU has a table for each process, which maps virtual address to physical address
 - In context switch, MMU switches to the table of the next process
 - Thus, states are stored in memory, and also isolated
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Process, But Better Performance
 
 Remember testcase **multi-oom** in Project 2?
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 Project 2 memory allocation strategy:
 
@@ -134,9 +133,9 @@ Project 2 memory allocation strategy:
 - Allocate as much memory for global and static segments as needed
 - `malloc` / `new` not supported
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 **Problems**:
 
@@ -144,32 +143,32 @@ Project 2 memory allocation strategy:
 1. Too much allocation and deallocation, more overhead
 1. Some segments are barely used during whole process lifetime
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Solution to Problem 1
 
 Too much memory allocated? Allocate less!
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
-Suppose we hace some kind of "oracle" of actual memory usage of each process. Then we can just allocate when needed.
+Suppose we hace some kind of &#34;oracle&#34; of actual memory usage of each process. Then we can just allocate when needed.
 
-<img src="images/fragment.png" width="45%" style="display: block; margin: 0 auto;">
+&lt;img src=&#34;images/fragment.png&#34; width=&#34;45%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt;
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
-## Solution to Problem 1 (Cont'd)
+## Solution to Problem 1 (Cont&#39;d)
 
 There are two issues about the solution above:
 
-1. There is no such "oracle"
+1. There is no such &#34;oracle&#34;
 2. Memory fragmentation
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 **Solution**: Paging
 
@@ -178,77 +177,77 @@ There are two issues about the solution above:
 - Allocate a page when needed.
 - In PintOS, the size of a page is 4KB.
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Solution to Problem 2
 
-Since we do not know which pages will be used, we allocate no pages at the beginning. Instead, we simply mark ranges of virtual addresses as "accessible".
+Since we do not know which pages will be used, we allocate no pages at the beginning. Instead, we simply mark ranges of virtual addresses as &#34;accessible&#34;.
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 When MMU tries to access a virtual address that is not accessible:
 
 - Maybe the page is valid but not yet allocated, allocate it
 - Maybe the page is not valid, stop the process
 
-</div>
+&lt;/div&gt;
 
-</br>
+&lt;/br&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 All the allocation above is also under the paging strategy we just introduced.
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Solution to Problem 3
 
 Recall the naive approach of saving the entire memory of a process.
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 Why this is not a good idea: disk is slow.
 
-Current case: some pages are barely used `->` we can store them in disk and save memory for pages that are frequently used.
+Current case: some pages are barely used `-&gt;` we can store them in disk and save memory for pages that are frequently used.
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 This is called **swap**.
 
 - Swap can also provide an illusion of infinite memory.
 - Disk is still much slower than memory, so a swapping strategy is crucial.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.2 Implementation
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Implement the Great Things Above
 
 In conclusion, what we need is:
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 1. **Paging**: divide memory into pages, use page as allocation unit
 2. **Table**: memory mapping for each process, MMU looks up the table and does the address translation
 3. **Swap**: store pages in disk, swap pages in and out when needed
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Virtual Address
 
@@ -274,23 +273,23 @@ We can separate the page number and build a two-level page table.
                 Virtual Address
 ```
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Page Fault
 
-<img src="images/page_fault.png" width="65%" style="display: block; margin: 0 auto;">
+&lt;img src=&#34;images/page_fault.png&#34; width=&#34;65%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.3 Project 3 Overview
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## You Need a Robust Project 2
 
@@ -304,7 +303,7 @@ Be careful with the following parts:
 - Memory allocation: free the memory when the process exits/crashes
 - Check User Pointer: check whether the pointer is valid (the second approach in the document is recommended in Project 3)
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Paging in PintOS
 
@@ -322,15 +321,15 @@ Information in supplementary page table:
 - type of the page (for distinguishing the above cases)
 - ...
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Page Directory and Page Table
 
-<img src="images/pagedir.png" width="55%" style="display: block; margin: 0 auto;">
+&lt;img src=&#34;images/pagedir.png&#34; width=&#34;55%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt;
 
 All processes share the same kernel memory mapping in `init_page_dir`, and this is why the memory allocated by `malloc` is not isolated.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Handling Page Fault
 
@@ -346,7 +345,7 @@ Use the flags and the information in the supplementary page table to handle the 
 
 Fro example, if the page is not present because it is not yet allocated, allocate the page and install it, if the page is not present because it is swapped out, swap it in.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Task 1: Paging
 
@@ -362,7 +361,7 @@ Challenge: how to evict a page? (potential concurrency bugs) how to find informa
 
 Some interfaces you may need to implement: frames (allocate pages and evict present pages), swap (swap in and out pages), supplemental page table (store information of the page and look up by virtual address)
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Task 2: Stack Growth
 
@@ -376,7 +375,7 @@ Stack pages may be evicted, so you need to implement swappping for stack pages.
 
 Challenge: how to distinguish the page fault caused by the stack growth?
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Task 3: Memory Mapped Files
 
@@ -386,7 +385,7 @@ When evicting a mmaped page, you should write the content back to the file inste
 
 Challenge: potential deadlocks when accessing user memory.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Task 4: Accessing User Memory
 
@@ -396,9 +395,9 @@ Challenge: think of the following cases:
 
 Some functions in device drivers are not thread-safe (should not be called nestedly), when process A calls `read`, it calls driver of disk, and at this moment, process B evicts a page that originally belongs to buffer of `read` in A, a page fault occurs when A is still in the driver, and the page fault handler tries to swap in, which calls driver of disk again.
 
-You can implement a "pinning" mechanism for frames to avoid this.
+You can implement a &#34;pinning&#34; mechanism for frames to avoid this.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Add Source Files
 
@@ -421,91 +420,37 @@ You do not need to modify Makefile if you only add `.h` files.
 
 `$(dir)_SRC` maches all the subdirectories in `KERNEL_SUBDIRS`, therefore, `threads_SRC`, `userprog_SRC`, `vm_SRC`, `filesys_SRC`, are all included.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;   ">
-  <div style="text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <div style="display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;">
-      <h1 style="font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)">Thanks for Listening</h1>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;   &#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;div style=&#34;display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;&#34;&gt;
+      &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)&#34;&gt;Thanks for Listening&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666; margin: 0;&#34;&gt;Any questions?&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+        </textarea>
+      </section>
     </div>
-    <p style="font-size: 24px; color: #666; margin: 0;">Any questions?</p>
   </div>
-</div>
-
-          </textarea>
-        </section>
-      </div>
-    </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./mermaid/dist/mermaid.min.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        highlight: {
-          highlightOnLoad: false
-        },
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"transition":"slide","transitionSpeed":"fast","center":false,"slideNumber":"c/t","width":1000,"pdfSeparateFragments":false,"_":["./Tutorial_7_Intro_to_Proj3/Tutorial_7_Intro_to_Proj3.md"],"static":"static/Tutorial_7_Intro_to_Proj3"}, queryOptions);
-    </script>
-
-
-    <script>
-      Reveal.initialize(options);
-      Reveal.addEventListener('ready', function (event) {
-        const blocks = Reveal.getRevealElement().querySelectorAll('pre code:not(.mermaid)');
-        const hlp = Reveal.getPlugin('highlight');
-        blocks.forEach(hlp.highlightBlock);
-      });
-    </script>
-
-    <script>
-      const mermaidOptions = extend({ startOnLoad: false }, {});
-      mermaid.startOnLoad = false;
-      mermaid.initialize(mermaidOptions);
-      const cb = function (event) {
-        mermaid.init(mermaidOptions, '.stack.present > .present pre code.mermaid');
-        mermaid.init(mermaidOptions, '.slides > .present:not(.stack) pre code.mermaid');
-      }
-      Reveal.addEventListener('ready', cb);
-      Reveal.addEventListener('slidetransitionend', cb);
-    </script>
-  </body>
+  <script src="../assets/reveal-js/dist/reveal.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/markdown/markdown.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/highlight/highlight.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/zoom/zoom.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/notes/notes.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/math/math.js"></script>
+  
+  <script>
+    Reveal.initialize({
+      ...{"center": false, "history": true, "pdfSeparateFragments": false, "slideNumber": "c/t", "transition": "slide", "transitionSpeed": "fast", "width": 1000},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
 </html>

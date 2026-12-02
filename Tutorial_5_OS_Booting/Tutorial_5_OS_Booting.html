@@ -1,114 +1,113 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-
-    <title>Tutorial_5_OS_Booting</title>
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="stylesheet" href="./dist/reset.css" />
-    <link rel="stylesheet" href="./dist/reveal.css" />
-    <link rel="stylesheet" href="./dist/theme/simple.css" id="theme" />
-    <link rel="stylesheet" href="./css/highlight/github.css" />
-
-    <link rel="stylesheet" href="./_assets/assets/custom.css" />
-  </head>
-  <body>
-    <div class="reveal">
-      <div class="slides">
-        <section data-markdown data-separator="<!--s-->" data-separator-vertical="<!--v-->">
-          <textarea data-template>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tutorial_5_OS_Booting</title>
+  <link rel="icon" href="../assets/favicon.ico">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reset.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/reveal.css">
+  <link rel="stylesheet" href="../assets/reveal-js/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="../assets/github.css">
+  <link rel="stylesheet" href="../assets/custom.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown data-separator="&lt;!--s--&gt;" data-separator-vertical="&lt;!--v--&gt;">
+        
+        <textarea data-template>
             
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;">
-  <div style="text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <h1 style="font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;">CS130 Operating System Tutorial</h1>
-    <p style="font-size: 24px; color: #666;">OS Booting</p>
-    <p style="font-size: 16px; color: #999; margin-top: 20px;">Hengyu Ai | 2024-11-05</p>
-  </div>
-</div>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;&#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border: 2px solid rgb(0, 63, 163); border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin-bottom: 20px; color: #333;&#34;&gt;CS130 Operating System Tutorial&lt;/h1&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666;&#34;&gt;OS Booting&lt;/p&gt;
+    &lt;p style=&#34;font-size: 16px; color: #999; margin-top: 20px;&#34;&gt;Hengyu Ai | 2024-11-05&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.1 OS and Hardware
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
-## "Genisis" of Computer
+## &#34;Genisis&#34; of Computer
 
-- Before power on, the computer is just a piece of metal and plastic. <!-- .element: class="fragment" -->
-- Nothing could happen. <!-- .element: class="fragment" -->
-- After power on, the computer launches many programs and suddenly becomes a powerful machine. <!-- .element: class="fragment" -->
-- Wow, big bang! <!-- .element: class="fragment" -->
-- So what happened? <!-- .element: class="fragment" -->
+- Before power on, the computer is just a piece of metal and plastic. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- Nothing could happen. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- After power on, the computer launches many programs and suddenly becomes a powerful machine. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- Wow, big bang! &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- So what happened? &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Try to Explain
 
-Explain by what we've learned before:
+Explain by what we&#39;ve learned before:
 
-Where is the program stored? <!-- .element: class="fragment" -->
+Where is the program stored? &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-1. RAM? RAM is volatile, it will lose data when power off. <!-- .element: class="fragment" -->
-2. CPU? CPU is just a processor, it can't store data, and cache is also volatile. <!-- .element: class="fragment" -->
-3. External storage. <!-- .element: class="fragment" -->
+1. RAM? RAM is volatile, it will lose data when power off. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+2. CPU? CPU is just a processor, it can&#39;t store data, and cache is also volatile. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+3. External storage. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-If we are still thinking with the prerequisites of OS... <!-- .element: class="fragment" -->
+If we are still thinking with the prerequisites of OS... &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-- Reading from external storage needs system calls. <!-- .element: class="fragment" -->
-- OS is not running yet. <!-- .element: class="fragment" -->
-- Try loading from external storage. <!-- .element: class="fragment" -->
-- Infinite loop. <!-- .element: class="fragment" -->
+- Reading from external storage needs system calls. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- OS is not running yet. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- Try loading from external storage. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- Infinite loop. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-There must be something else. <!-- .element: class="fragment" -->
+There must be something else. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Hardware Finds a Way
 
 Somewhere on the motherboard:
 
-<img src="images/nor_flash.jpg" width="25%" style="display: block; margin: 0 auto;"> <!-- .element: class="fragment" -->
+&lt;img src=&#34;images/nor_flash.jpg&#34; width=&#34;25%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt; &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-- A NOR flash chip on the motherboard. Inside the chip, there is a small program pre-installed by the manufacturer. <!-- .element: class="fragment" -->
-- This piece of code checks the hardware and finds if there is a device containing a bootable program. <!-- .element: class="fragment" -->
-- The program in the NOR flash is called the BIOS (and now UEFI). <!-- .element: class="fragment" -->
-- Pre-installed, so there may be some custom settings from the manufacturer. (Remember the logo when booting?) <!-- .element: class="fragment" -->
+- A NOR flash chip on the motherboard. Inside the chip, there is a small program pre-installed by the manufacturer. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- This piece of code checks the hardware and finds if there is a device containing a bootable program. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- The program in the NOR flash is called the BIOS (and now UEFI). &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- Pre-installed, so there may be some custom settings from the manufacturer. (Remember the logo when booting?) &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Booting BIOS/UEFI
 
-<img src="images/intel_amd.jpeg" width="40%" style="display: block; margin: 0 auto;">
+&lt;img src=&#34;images/intel_amd.jpeg&#34; width=&#34;40%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt;
 
-- The motherboard is not made by the CPU manufacturer. <!-- .element: class="fragment" -->
-- Just add more conventions for booting. (checkout architecture specification) <!-- .element: class="fragment" -->
-- BIOS: Basic Input/Output System <!-- .element: class="fragment" -->
-- There are more and more devices with various interfaces. <!-- .element: class="fragment" -->
-- UEFI: Unified Extensible Firmware Interface <!-- .element: class="fragment" -->
+- The motherboard is not made by the CPU manufacturer. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- Just add more conventions for booting. (checkout architecture specification) &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- BIOS: Basic Input/Output System &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- There are more and more devices with various interfaces. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
+- UEFI: Unified Extensible Firmware Interface &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Booting BIOS/UEFI (Cont.)
 
 
-<div style="text-align: center; margin-top: 20px;">
-  <img src="images/uefi_gui.jpeg" width="65%" style="display: block; margin: 0 auto;">
-  <p style="font-size: 30px; margin-top: 10px;">UEFI can even display a fancy GUI.</p>
-</div>
+&lt;div style=&#34;text-align: center; margin-top: 20px;&#34;&gt;
+  &lt;img src=&#34;images/uefi_gui.jpeg&#34; width=&#34;65%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt;
+  &lt;p style=&#34;font-size: 30px; margin-top: 10px;&#34;&gt;UEFI can even display a fancy GUI.&lt;/p&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## BIOS/UEFI Booting Process
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 Legacy BIOS:
 
@@ -117,9 +116,9 @@ Legacy BIOS:
 - Due to size limitation, MBR can only handle a maximum of 2TB storage.
 - 512 bytes bootloader will be loaded into memory and executed. 
 
-</div>
+&lt;/div&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 UEFI:
 
@@ -128,19 +127,19 @@ UEFI:
 - UEFI firmware will load the bootloader from the EFI System Partition (ESP).
 - The bootloader is an EFI application, which is a file in the ESP (ESP must be formatted as FAT)
 
-</div>
+&lt;/div&gt;
 
-<span> <code>sudo cfdisk /dev/\<disk dir\> </code>, <code>efibootmgr -u</code>, <code>ls /sys/firmware/efi/efivars/</code> </span> <!-- .element: class="fragment" -->
+&lt;span&gt; &lt;code&gt;sudo cfdisk /dev/\&lt;disk dir\&gt; &lt;/code&gt;, &lt;code&gt;efibootmgr -u&lt;/code&gt;, &lt;code&gt;ls /sys/firmware/efi/efivars/&lt;/code&gt; &lt;/span&gt; &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## A Taste of Booting
 
 How can we try make a minimal bootloader after understanding hardware specifications?
 
-If there are no real, physical devices, we can use virtual ones. $\to$ QEMU, an open-source hardware emulator. <!-- .element: class="fragment" -->
+If there are no real, physical devices, we can use virtual ones. $\to$ QEMU, an open-source hardware emulator. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<div class="fragment">
+&lt;div class=&#34;fragment&#34;&gt;
 
 ```asm
 ; stage1.asm
@@ -156,40 +155,40 @@ hang:
     db 0xAA ; legacy BIOS boot signature
 ```
 
-</div>
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## Better Bootloader
 
-It's mentioned above that the bootloader is a less-than-512-byte file. <!-- .element: class="fragment" -->
+It&#39;s mentioned above that the bootloader is a less-than-512-byte file. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-Therefore, we can't do much in the bootloader. <!-- .element: class="fragment" -->
+Therefore, we can&#39;t do much in the bootloader. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-But we can load a larger program from the disk, and let it boot the OS. <!-- .element: class="fragment" -->
+But we can load a larger program from the disk, and let it boot the OS. &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-Alreadly invented. Try out GRUB (GRand Unified Bootloader). <!-- .element: class="fragment" -->
+Alreadly invented. Try out GRUB (GRand Unified Bootloader). &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<img src="images/ubuntu_grub.png" width="55%" style="display: block; margin: 0 auto;"> <!-- .element: class="fragment" -->
+&lt;img src=&#34;images/ubuntu_grub.png&#34; width=&#34;55%&#34; style=&#34;display: block; margin: 0 auto;&#34;&gt; &lt;!-- .element: class=&#34;fragment&#34; --&gt;
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div class="middle center">
-  <div style="width: 100%">
+&lt;div class=&#34;middle center&#34;&gt;
+  &lt;div style=&#34;width: 100%&#34;&gt;
 
   # Part.2 PintOS Booting Process
   
-  </div>
-</div>
+  &lt;/div&gt;
+&lt;/div&gt;
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## loader.S
 
 - MBR can only contain a very tiny bootloader
 - But it still can load the kernel from the disk
 - x86 processor starts from real mode, which is 16-bit, with very limited memory access
-- C compiler can't generate code for real mode
+- C compiler can&#39;t generate code for real mode
 - So we have a bootloader written in assembly
 
 What `loader.S` does:
@@ -199,7 +198,7 @@ What `loader.S` does:
 - load the kernel into memory `load_kernel`
 - jump to `start.S`
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## start.S
 
@@ -209,13 +208,13 @@ What `loader.S` does:
   - enable A20 line, line 77
   - disable interrupts, line 131 `cli` (interrupts will be enabled after we initialize the interrupt controller, re-enabled in `main.c` line 119 `thread_start()`)
 
-After switching to protected mode, we can't directly access memory by physical address. We need **page directory and page table**. line 84 to line 124 in `start.S`
+After switching to protected mode, we can&#39;t directly access memory by physical address. We need **page directory and page table**. line 84 to line 124 in `start.S`
 
 The last action in page table setting up is to update the CR3 (Control Register 3) register, which is the base address of the page directory.
 
 In `userprog/pagedir.c`, we can see the `pagedir_activate` function, which is used to update the CR3 register to switch between different page directories for different processes. This is critical for process isolation.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## start.S (Cont.)
 
@@ -227,7 +226,7 @@ Then we have protected mode, and we can run some C code, jump to `main` in `init
 
 Now all the memory access is virtual, MMU (Memory Management Unit) will translate the virtual address to physical address by the page directory and page table.
 
-<!--v-->
+&lt;!--v--&gt;
 
 ## init.c
 
@@ -237,91 +236,37 @@ The addressing capability of the x86 processor is 32-bit, so we can access 4GB o
 
 In `init.c`, `paging_init` function is called to create a page directory for 1GB of kernel space, user space is not mapped in `init_page_dir`.
 
-<!--s-->
+&lt;!--s--&gt;
 
-<div style="display: flex; justify-content: center; align-items: center; height: 700px;   ">
-  <div style="text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);">
-    <div style="display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;">
-      <h1 style="font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)">Thanks for Listening</h1>
+&lt;div style=&#34;display: flex; justify-content: center; align-items: center; height: 700px;   &#34;&gt;
+  &lt;div style=&#34;text-align: center; padding: 40px; background-color: white; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.1);&#34;&gt;
+    &lt;div style=&#34;display: inline-block; padding: 20px 40px; border-radius: 10 px; margin-bottom: 20px;&#34;&gt;
+      &lt;h1 style=&#34;font-size: 48px; font-weight: bold; margin: 0; color: rgb(16, 33, 89)&#34;&gt;Thanks for Listening&lt;/h1&gt;
+    &lt;/div&gt;
+    &lt;p style=&#34;font-size: 24px; color: #666; margin: 0;&#34;&gt;Any questions?&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+        </textarea>
+      </section>
     </div>
-    <p style="font-size: 24px; color: #666; margin: 0;">Any questions?</p>
   </div>
-</div>
-
-          </textarea>
-        </section>
-      </div>
-    </div>
-
-    <script src="./dist/reveal.js"></script>
-
-    <script src="./mermaid/dist/mermaid.min.js"></script>
-
-    <script src="./plugin/markdown/markdown.js"></script>
-    <script src="./plugin/highlight/highlight.js"></script>
-    <script src="./plugin/zoom/zoom.js"></script>
-    <script src="./plugin/notes/notes.js"></script>
-    <script src="./plugin/math/math.js"></script>
-    <script>
-      function extend() {
-        var target = {};
-        for (var i = 0; i < arguments.length; i++) {
-          var source = arguments[i];
-          for (var key in source) {
-            if (source.hasOwnProperty(key)) {
-              target[key] = source[key];
-            }
-          }
-        }
-        return target;
-      }
-
-      // default options to init reveal.js
-      var defaultOptions = {
-        controls: true,
-        progress: true,
-        history: true,
-        center: true,
-        transition: 'default', // none/fade/slide/convex/concave/zoom
-        slideNumber: true,
-        highlight: {
-          highlightOnLoad: false
-        },
-        plugins: [
-          RevealMarkdown,
-          RevealHighlight,
-          RevealZoom,
-          RevealNotes,
-          RevealMath
-        ]
-      };
-
-      // options from URL query string
-      var queryOptions = Reveal().getQueryHash() || {};
-
-      var options = extend(defaultOptions, {"transition":"slide","transitionSpeed":"fast","center":false,"slideNumber":"c/t","width":1000,"pdfSeparateFragments":false,"_":["./Tutorial_5_OS_Booting/Tutorial_5_OS_Booting.md"],"static":"static/Tutorial_5_OS_Booting"}, queryOptions);
-    </script>
-
-
-    <script>
-      Reveal.initialize(options);
-      Reveal.addEventListener('ready', function (event) {
-        const blocks = Reveal.getRevealElement().querySelectorAll('pre code:not(.mermaid)');
-        const hlp = Reveal.getPlugin('highlight');
-        blocks.forEach(hlp.highlightBlock);
-      });
-    </script>
-
-    <script>
-      const mermaidOptions = extend({ startOnLoad: false }, {});
-      mermaid.startOnLoad = false;
-      mermaid.initialize(mermaidOptions);
-      const cb = function (event) {
-        mermaid.init(mermaidOptions, '.stack.present > .present pre code.mermaid');
-        mermaid.init(mermaidOptions, '.slides > .present:not(.stack) pre code.mermaid');
-      }
-      Reveal.addEventListener('ready', cb);
-      Reveal.addEventListener('slidetransitionend', cb);
-    </script>
-  </body>
+  <script src="../assets/reveal-js/dist/reveal.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/markdown/markdown.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/highlight/highlight.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/zoom/zoom.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/notes/notes.js"></script>
+  
+  <script src="../assets/reveal-js/plugin/math/math.js"></script>
+  
+  <script>
+    Reveal.initialize({
+      ...{"center": false, "history": true, "pdfSeparateFragments": false, "slideNumber": "c/t", "transition": "slide", "transitionSpeed": "fast", "width": 1000},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
 </html>
