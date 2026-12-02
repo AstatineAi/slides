@@ -1,17 +1,7 @@
 ---
-title: Tutorial_7_Intro_to_Proj3
-separator: <!--s-->
-verticalSeparator: <!--v-->
-theme: simple
-highlightTheme: github
-css: assets/custom.css
-revealOptions:
-    transition: 'slide'
-    transitionSpeed: fast
-    center: false
-    slideNumber: "c/t"
-    width: 1000
-    pdfSeparateFragments: false
+revealjs:
+  title: Tutorial_7_Intro_to_Proj3
+  pdfSeparateFragments: false
 ---
 
 <div style="display: flex; justify-content: center; align-items: center; height: 700px;">

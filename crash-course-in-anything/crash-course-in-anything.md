@@ -1,16 +1,6 @@
 ---
-title: crash-course-in-anything
-separator: <!--s-->
-verticalSeparator: <!--v-->
-theme: simple
-highlightTheme: github
-css: assets/custom.css
-revealOptions:
-    transition: 'slide'
-    transitionSpeed: fast
-    center: false
-    slideNumber: "c/t"
-    width: 1000
+revealjs:
+  title: crash-course-in-anything
 ---
 
 <div style="display: flex; justify-content: center; align-items: center; height: 700px;">

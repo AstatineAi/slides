@@ -1,0 +1,15 @@
+slides:
+  separator: '<!--s-->'
+  separator_vertical: '<!--v-->'
+  theme: assets/custom.css
+  highlight_theme: github
+  favicon: assets/favicon.ico
+  template: assets/slides.html.jinja
+
+revealjs:
+  width: 1000
+  center: false
+  transition: slide
+  transitionSpeed: fast
+  slideNumber: c/t
+  history: true

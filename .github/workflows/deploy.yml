@@ -1,53 +1,25 @@
-name: Deploy Reveal.js Slides
+name: Deploy MkSlides
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: write
-  id-token: write
-  pages: write
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
-          node-version: '18'
-
-      - name: Cache reveal-md dependencies
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Install reveal-md
-        run: npm install
-
+          python-version: '3.13'
+          enable-cache: true
       - name: Build slides
-        run: |
-            mkdir -p ./static
-            for file in $(find . -name '*.md' ! -name 'README.md' ! -path '*/node_modules/*'); do
-              output_dir="static/$(basename ${file%.md})"
-              echo $output_dir
-              npm exec -- reveal-md $file --static $output_dir
-              file_dir=$(dirname $file)
-              if [ -d "$file_dir/images" ]; then
-                cp -r $file_dir/images $output_dir
-              fi
-            done
-
+        run: bash tools/build-pages.sh
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./static
+          publish_dir: ./site

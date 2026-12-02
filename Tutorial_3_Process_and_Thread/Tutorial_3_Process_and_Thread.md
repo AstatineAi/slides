@@ -1,17 +1,7 @@
 ---
-title: Tutorial_3_Process_and_Thread
-separator: <!--s-->
-verticalSeparator: <!--v-->
-theme: simple
-highlightTheme: github
-css: assets/custom.css
-revealOptions:
-    transition: 'slide'
-    transitionSpeed: fast
-    center: false
-    slideNumber: "c/t"
-    width: 1000
-    pdfSeparateFragments: false
+revealjs:
+  title: Tutorial_3_Process_and_Thread
+  pdfSeparateFragments: false
 ---
 
 <div style="display: flex; justify-content: center; align-items: center; height: 700px;">

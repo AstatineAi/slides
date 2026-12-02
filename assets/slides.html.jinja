@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>{{ revealjs_config.pop('title', 'Slides') }}</title>
+  <link rel="icon" href="{{ favicon }}">
+  <link rel="stylesheet" href="{{ revealjs_path }}/dist/reset.css">
+  <link rel="stylesheet" href="{{ revealjs_path }}/dist/reveal.css">
+  <link rel="stylesheet" href="{{ revealjs_path }}/dist/theme/simple.css" id="theme">
+  <link rel="stylesheet" href="{{ highlight_theme }}">
+  <link rel="stylesheet" href="{{ theme }}">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown{{ markdown_data_options | xmlattr }}>
+        {# Reveal measures leading whitespace here when it dedents fenced code. #}
+        <textarea data-template>
+            {{ '\n\n' ~ markdown }}
+        </textarea>
+      </section>
+    </div>
+  </div>
+  <script src="{{ revealjs_path }}/dist/reveal.js"></script>
+  {% for plugin in ['markdown', 'highlight', 'zoom', 'notes', 'math'] %}
+  <script src="{{ revealjs_path }}/plugin/{{ plugin }}/{{ plugin }}.js"></script>
+  {% endfor %}
+  <script>
+    Reveal.initialize({
+      ...{{ revealjs_config | tojson }},
+      plugins: [RevealMarkdown, RevealHighlight, RevealZoom, RevealNotes, RevealMath]
+    });
+  </script>
+</body>
+</html>
